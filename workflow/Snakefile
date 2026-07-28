@@ -1,0 +1,32 @@
+
+"""
+Main Snakemake entry point.
+Run with: snakemake -s workflow/Snakefile --cores 2 -n   (dry-run dulu!)
+"""
+
+configfile: "config/config.yaml"
+
+SAMPLES = config["samples"]
+OUTDIR = config["outdir"]
+
+include: "rules/qc.smk"
+include: "rules/amr_detection.smk"
+include: "rules/resfinder.smk"
+include: "rules/rgi.smk"
+include: "rules/build_matrix.smk"
+include: "rules/statistical_analysis.smk"
+include: "rules/visualize.smk"
+
+rule all:
+    input:
+        expand("results/qc/{sample}/report.tsv", sample=SAMPLES),
+        "results/qc/samples_passed_qc.txt",
+        expand("results/amr/amrfinderplus/{sample}.tsv", sample=SAMPLES),
+        expand("results/amr/resfinder/{sample}/ResFinder_results_tab.txt", sample=SAMPLES),
+        expand("results/amr/rgi/{sample}.txt", sample=SAMPLES),
+        "results/matrices/amr_presence_absence.csv",
+        "results/matrices/tool_concordance.csv",
+        "results/stats/fisher_test_results.csv",
+        "results/figures/amr_heatmap.png",
+        "results/figures/mdr_barplot.png",
+        "results/figures/amr_network.png"
