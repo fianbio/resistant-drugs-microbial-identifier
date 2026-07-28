@@ -1,3 +1,8 @@
 localDB/
 .snakemake/
 logs/
+results/amr/
+results/qc/
+results/amr_test*.tsv
+results/resfinder_test/
+results/rgi_test.*
