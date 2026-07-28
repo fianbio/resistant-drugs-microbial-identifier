@@ -1,0 +1,36 @@
+
+
+# ==========================================================
+# Pipeline configuration
+# ==========================================================
+
+samples:
+  - GCA_044647535.1   
+  - GCA_044647545.1   
+  - GCA_050609285.1   
+  - GCA_047586075.1   
+  - GCA_047586035.1   
+  - GCA_047586055.1   
+  - GCA_047585995.1   
+  - GCA_047585265.1   
+  - GCA_047586015.1   
+  - GCA_047586665.1   
+  - GCA_047585305.1   
+  - GCA_047586145.1   
+  - GCA_047590855.1  
+  - GCA_047586095.1   
+  - GCA_047589525.1
+
+metadata: "data/metadata/isolate_metadata.csv"
+
+organism: "both"   # "salmonella", "ecoli", atau "both"
+
+qc:
+  min_n50: 30000
+  max_contigs: 300
+  min_total_length: 4000000
+  max_total_length: 6000000
+
+threads: 2   # disesuaikan untuk RAM 8GB kamu
+
+outdir: "results"
